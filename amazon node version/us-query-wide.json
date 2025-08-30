@@ -1,0 +1,17 @@
+{
+  "query": "query searchJobCardsByLocation($searchJobRequest: SearchJobRequest!) { searchJobCardsByLocation(searchJobRequest: $searchJobRequest) { nextToken jobCards { jobId jobTitle employmentType locationName scheduleCount } } }",
+  "variables": {
+    "searchJobRequest": {
+      "locale": "en-US",
+      "country": "United States",
+      "keyWords": "",
+      "equalFilters": [{ "key": "scheduleRequiredLanguage", "val": "en-US" }],
+      "containFilters": [{ "key": "isPrivateSchedule", "val": ["false"] }],
+      "rangeFilters": [{ "key": "hoursPerWeek", "range": { "minimum": 0, "maximum": 80 } }],
+      "orFilters": [],
+      "sorters": [{ "fieldName": "totalPayRateMax", "ascending": "false" }],
+      "pageSize": 100,
+      "consolidateSchedule": true
+    }
+  }
+}
